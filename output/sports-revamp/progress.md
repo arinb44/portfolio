@@ -1,7 +1,7 @@
 # Progress: Sports Revamp
 
 - **Current phase:** Phase 5 (summary)
-- **Status:** complete; waiting for the docs commit and pull request decision
+- **Status:** complete; pull request open, waiting for review and merge
 
 ## Completed milestones
 - 2026-11-29: Project root confirmed (`C:\Users\arins\Arin\School\Projects\Portfolio`). New project chosen over resuming `altarpiece-portfolio-site`, `creation-site`, `project-lineup` or `project-info`.
@@ -40,10 +40,15 @@
 - 2026-11-29: M3 committed as `0e07d49` "Rename Tip-Off to The Tip Off and show its redesigned app" (no AI markers) and pushed (approved).
 - 2026-11-29: Phase 5: `summary.md` written; `decisions.md` complete.
 
+- 2026-11-29: Docs committed as `b717f85` "Add the sports revamp plan and summary" and pushed (approved).
+- 2026-11-29: User approved opening a pull request `sports-revamp` -> `main`. `gh` 2.105.0 is installed but not signed in (`gh auth login` needed), so the PR was not opened. Drafted title: "Update the sports project pages for the redesigned apps".
+
+- 2026-11-29: After the user signed in to `gh`, opened PR #3 (https://github.com/arinb44/portfolio/pull/3) "Update the sports project pages for the redesigned apps", `sports-revamp` -> `main`; no AI markers. Checks: Cloudflare Pages preview passed; mergeable.
+
 ## Next step
-Ask whether to commit the `output/sports-revamp/` docs and whether to open a pull request from `sports-revamp` into `main`. Then ask for any revisions. Follow-ups are in `summary.md` section 8.
+The user reviews and merges PR #3 (never merged by the agent); the live site updates from `main`. Then ask for any revisions. Follow-ups are in `summary.md` section 8.
 
 ## Open questions
-- Docs commit, pull request.
+None.
 
 **Last updated:** 2026-11-29
