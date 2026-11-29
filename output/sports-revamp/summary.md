@@ -47,7 +47,7 @@ New project; repository `arinb44/portfolio`; new branch from `main`; read the re
 
 ## 8. Known Issues & Next Steps
 - The live site (Cloudflare Pages) changes only after `sports-revamp` is merged into `main`.
-- `fix-stalled-intro` (the intro skip fix) is still unmerged and separate from this branch.
+- `fix-stalled-intro` (the intro skip fix) was already merged on 19 November as PR #2 (`4106c3e`). Local `main` was out of date when this work started, which is why earlier notes called it unmerged.
 - The screenshots show live data from 29 November; NBA predictions still use form through April 2026 until new-season results arrive.
 - `.impeccable/design.json` still says "Tip-Off" in a sample nav snippet (a design record, left as is).
 - The home page loops are painted artwork from `project-visuals` and were not reviewed against the new app colours.
