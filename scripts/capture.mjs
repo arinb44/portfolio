@@ -10,51 +10,64 @@ import { pathToFileURL } from 'node:url';
 const NFL = 'https://arinb44.github.io/NFLGamePredictorModel/'; // Streamlit run in the browser (stlite): 10-30 s to load
 const NBA = 'https://machinelearningnba-p3cxa6nsk6hgcuclcwssdx.streamlit.app/~/+/';
 const FC = 'https://arinb44.github.io/Falling-Constellations/'; // WebGL2: needs the real-GPU launch flags below
+const openThisWeek = async (page) => {
+  await page.locator('.st-key-h_this_week button').click(); // the formation's buttons carry an empty aria-label
+  await page.locator('.fw-play svg').first().waitFor({ timeout: 60_000 });
+  await page.waitForTimeout(2000);
+};
 const SHOTS = {
-  // The live dashboard's This Week view: game cards with model vs Vegas.
-  'nfl-hero': { src: NFL, out: 'src/assets/projects/nfl-predictor/varnish.png', size: [1280, 800], scale: 1.25, ready: 'text=Full breakdown', wait: 3000 },
-  // The live dashboard: the first game's "Full breakdown", a waterfall from 50% to the model's probability.
-  'nfl-waterfall': {
-    src: NFL, out: 'src/assets/projects/nfl-predictor/paint-1.png', size: [1280, 900], scale: 2, ready: 'text=Full breakdown', wait: 2000,
+  // The live dashboard's This Week view (opened from the formation home screen): the game list beside the next game's panel.
+  'nfl-hero': {
+    src: NFL, out: 'src/assets/projects/nfl-predictor/varnish.png', size: [1280, 800], scale: 1.25, ready: '.st-key-h_this_week button', wait: 1000,
     prep: async (page) => {
-      await page.getByText('Full breakdown', { exact: true }).first().click();
+      await openThisWeek(page);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(500);
+    },
+  },
+  // The same view: the selected game's "How the prediction is built" play diagram, one route per factor from 50%.
+  'nfl-waterfall': {
+    src: NFL, out: 'src/assets/projects/nfl-predictor/paint-1.png', size: [1280, 900], scale: 2, ready: '.st-key-h_this_week button', wait: 1000,
+    prep: async (page) => {
+      await openThisWeek(page);
       const head = page.getByRole('heading', { name: 'How the prediction is built' });
-      const chart = page.locator('[data-testid="stVegaLiteChart"]').first();
-      await chart.waitFor({ timeout: 60_000 });
+      const play = page.locator('.fw-play svg').first();
       await head.evaluate((h) => h.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(1500);
-      const [a, b] = [await head.boundingBox(), await chart.boundingBox()];
-      // Ends under the tick labels, above the axis title (which shares its row with the chart's own toolbar).
-      return { x: a.x - 24, y: a.y - 16, width: b.width + 48, height: b.y + b.height - a.y - 22 };
+      const [a, b] = [await head.boundingBox(), await play.boundingBox()];
+      await page.mouse.move(0, 0); // keeps the factor table's hover toolbar hidden
+      return { x: b.x - 24, y: a.y - 16, width: b.width + 48, height: b.y + b.height - a.y + 17 };
     },
   },
   // scripts/diagrams/nfl-predictor.html, from the repo README.
   'nfl-architecture': { src: 'nfl-predictor.html', out: 'src/assets/projects/nfl-predictor/underpainting.png', size: [1200, 800], wait: 500 },
   // The live MLB demo (Render free tier: wake it first, 30-60 s): the default matchup's prediction card.
+  // #predict skips the batter's-box home page and opens Predictions.
   'mlb-hero': {
-    src: 'https://mlb-game-predictor-sdt8.onrender.com', out: 'src/assets/projects/mlb-predictor/varnish.jpg', size: [1024, 640], scale: 1.5625,
-    ready: '#tab-predict', wait: 1000,
+    src: 'https://mlb-game-predictor-sdt8.onrender.com/#predict', out: 'src/assets/projects/mlb-predictor/varnish.jpg', size: [1024, 640], scale: 1.5625,
+    ready: '#predict-btn', wait: 1000,
     prep: async (page) => {
-      await page.getByRole('button', { name: 'Predict', exact: true }).click();
+      await page.locator('#predict-btn').click();
       await page.locator('#matchup-card').waitFor({ timeout: 60_000 });
       await page.waitForTimeout(3000); // the card's calibrating animation
-      await page.locator('#results').evaluate((r) => window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 90));
+      await page.locator('#matchup-card').evaluate((r) => window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 24));
       await page.waitForTimeout(500);
     },
   },
   // scripts/diagrams/mlb-predictor.html, from the repo README, config.yaml and render.yaml.
   'mlb-architecture': { src: 'mlb-predictor.html', out: 'src/assets/projects/mlb-predictor/underpainting.png', size: [1200, 800], wait: 500 },
   // The live NBA demo on Streamlit Community Cloud, without its wrapper (/~/+/). Wake it first if it has gone to sleep.
-  'nba-hero': { src: NBA, out: 'src/assets/projects/nba-predictor/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=Daily slate', wait: 4000 },
+  // Home is now the half-court menu, so both NBA shots open the Predictions page.
+  'nba-hero': { src: `${NBA}predictions`, out: 'src/assets/projects/nba-predictor/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=Daily slate', wait: 4000 },
   // The same demo: the "Any matchup" block (default teams), from its heading down to "Tale of the tape".
   'nba-matchup': {
-    src: NBA, out: 'src/assets/projects/nba-predictor/paint-1.jpg', size: [1280, 900], scale: 2, ready: 'text=Any matchup', wait: 4000,
+    src: `${NBA}predictions`, out: 'src/assets/projects/nba-predictor/paint-1.jpg', size: [1280, 900], scale: 2, ready: 'text=Any matchup', wait: 4000,
     prep: async (page) => {
       const head = page.getByRole('heading', { name: 'Any matchup' });
       await head.evaluate((h) => h.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(1500);
       const [a, b] = [await head.boundingBox(), await page.getByRole('heading', { name: 'Tale of the tape' }).boundingBox()];
-      return { x: a.x - 24, y: a.y - 16, width: a.width + 48, height: b.y - a.y };
+      return { x: a.x - 24, y: a.y - 4, width: a.width + 48, height: b.y - a.y - 12 }; // clear of the slate's buttons above
     },
   },
   // The live Falling Constellations page: one constellation summoned off-centre, then the sky left to draw in.
