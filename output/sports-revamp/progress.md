@@ -1,7 +1,7 @@
 # Progress: Sports Revamp
 
 - **Current phase:** Phase 5 (summary)
-- **Status:** complete; pull request open, waiting for review and merge
+- **Status:** complete; merged and live
 
 ## Completed milestones
 - 2026-11-29: Project root confirmed (`C:\Users\arins\Arin\School\Projects\Portfolio`). New project chosen over resuming `altarpiece-portfolio-site`, `creation-site`, `project-lineup` or `project-info`.
@@ -45,8 +45,11 @@
 
 - 2026-11-29: After the user signed in to `gh`, opened PR #3 (https://github.com/arinb44/portfolio/pull/3) "Update the sports project pages for the redesigned apps", `sports-revamp` -> `main`; no AI markers. Checks: Cloudflare Pages preview passed; mergeable.
 
+- 2026-11-29: Auto-fix turned on for PR #3 (approved). `efa8bad` "Record the sports revamp pull request" pushed (approved).
+- 2026-11-29: At the user's request, PR #3 merged into `main` as `62ebc76` (merge commit, after the Cloudflare Pages check passed; branch kept). Local `main` fast-forwarded. Live check on https://arin-barman.pages.dev/: all 8 pages 200; NBA title "The Tip Off", About link renamed, NFL caption "captured on 29 November 2026".
+
 ## Next step
-The user reviews and merges PR #3 (never merged by the agent); the live site updates from `main`. Then ask for any revisions. Follow-ups are in `summary.md` section 8.
+Nothing pending. Follow-ups are in `summary.md` section 8.
 
 ## Open questions
 None.
