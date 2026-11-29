@@ -23,7 +23,7 @@ Honest, shipped engineering with an artist's eye, from the same person. Every pr
 
 ## Capabilities and Constraints
 - Astro static site; content in `src/content/projects/*.md` with a fixed schema (hero, metric, role, stack, links, then Key features and results, Architecture, Origins, each with text and an image).
-- Projects, in order: Fourth and Why (NFL), Full Count (MLB), Tip-Off (NBA), Nightfall (Godot game), Falling Constellations (generative art). NFL is featured.
+- Projects, in order: Fourth and Why (NFL), Full Count (MLB), The Tip Off (NBA), Nightfall (Godot game), Falling Constellations (generative art). NFL is featured.
 - WCAG 2.2 AA (axe in the test suite), no sideways scroll at 320 px, reduced-motion respected, keyboard order tested.
 - No deployment or host is set up yet (undecided).
 

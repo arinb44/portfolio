@@ -57,16 +57,17 @@ const SHOTS = {
   // scripts/diagrams/mlb-predictor.html, from the repo README, config.yaml and render.yaml.
   'mlb-architecture': { src: 'mlb-predictor.html', out: 'src/assets/projects/mlb-predictor/underpainting.png', size: [1200, 800], wait: 500 },
   // The live NBA demo on Streamlit Community Cloud, without its wrapper (/~/+/). Wake it first if it has gone to sleep.
-  'nba-hero': { src: NBA, out: 'src/assets/projects/nba-predictor/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=Daily slate', wait: 4000 },
+  // Home is now the half-court menu, so both NBA shots open the Predictions page.
+  'nba-hero': { src: `${NBA}predictions`, out: 'src/assets/projects/nba-predictor/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=Daily slate', wait: 4000 },
   // The same demo: the "Any matchup" block (default teams), from its heading down to "Tale of the tape".
   'nba-matchup': {
-    src: NBA, out: 'src/assets/projects/nba-predictor/paint-1.jpg', size: [1280, 900], scale: 2, ready: 'text=Any matchup', wait: 4000,
+    src: `${NBA}predictions`, out: 'src/assets/projects/nba-predictor/paint-1.jpg', size: [1280, 900], scale: 2, ready: 'text=Any matchup', wait: 4000,
     prep: async (page) => {
       const head = page.getByRole('heading', { name: 'Any matchup' });
       await head.evaluate((h) => h.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(1500);
       const [a, b] = [await head.boundingBox(), await page.getByRole('heading', { name: 'Tale of the tape' }).boundingBox()];
-      return { x: a.x - 24, y: a.y - 16, width: a.width + 48, height: b.y - a.y };
+      return { x: a.x - 24, y: a.y - 4, width: a.width + 48, height: b.y - a.y - 12 }; // clear of the slate's buttons above
     },
   },
   // The live Falling Constellations page: one constellation summoned off-centre, then the sky left to draw in.

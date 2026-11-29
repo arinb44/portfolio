@@ -1,6 +1,6 @@
 ---
 draft: false
-title: Tip-Off
+title: The Tip Off
 oneLine: Predicts NBA winners, margins and calibrated win probabilities.
 role: "Solo project for Michigan Edge, the University of Michigan sports analytics club: data, features, model and calibration, the Streamlit app and the weekly data job."
 stack: [Python, scikit-learn, Streamlit, Plotly, Docker]
@@ -24,16 +24,19 @@ layers:
   - name: varnish
     status: finished
     text: >-
-      The live app shows a daily slate from the NBA schedule: one card per game with the TV network, tip-off time, arena
-      and the model's pick, written as a margin and a probability. You can step through game days or follow one team.
-      Teams and Players pages chart power rankings, offense against defense, and each rotation player's profile.
+      The live app opens on a half court: each section plays a position in a pick-and-roll, beside the model's picks
+      for the next game day. Predictions shows a daily slate from the NBA schedule, one row per game with the tip-off
+      time and TV network, a tug-of-war bar between the two win probabilities, and the pick written as a margin. You
+      can step through game days or follow one team. Teams and Players chart power rankings, offense against defense
+      and each rotation player's profile, and About explains the model and where the data comes from.
     images:
       - src: ../../assets/projects/nba-predictor/varnish.jpg
         alt: >-
-          Tip-Off's daily slate for Wednesday 18 November 2026: game cards for Grizzlies at Cavaliers (Cavaliers by 18.4,
-          88%), Rockets at Pacers (Rockets by 18.0, 82%), Bucks at Heat and 76ers at Magic, each with logos, time and arena.
+          The Tip Off's daily slate for Sunday 29 November 2026, 10 games: Heat at Cavaliers at 3:30 PM on DAZN (41 to 59,
+          Cavaliers by 2.2, close to a coin flip) and Lakers at Grizzlies at 4:00 PM (75 to 25, Lakers by 11.8, injury
+          adjustment -0.3 points), each row with logos and a tug-of-war bar.
         caption: >-
-          The live app's daily slate, captured on 18 November 2026. Until new-season results come in, it uses each team's
+          The live app's daily slate, captured on 29 November 2026. Until new-season results come in, it uses each team's
           form through April 2026.
   - name: paint
     status: finished
@@ -45,9 +48,9 @@ layers:
     images:
       - src: ../../assets/projects/nba-predictor/paint-1.jpg
         alt: >-
-          The Any matchup view for Warriors at Celtics: the matchup card reads Celtics by 25.0, 94%, above a probability
-          bar (Golden State 6%, Boston 94%) and three figures: predicted margin 25.0 points, win probability 93.8% and
-          injury adjustment +9.9 points.
+          The Any matchup view for Warriors at Celtics, next meeting 10 February at TD Garden: a large "93%, Celtics win
+          it" above a tug-of-war bar (GSW 7%, BOS 93%) and three figures: predicted margin 24.0 points, win probability
+          93.1% and injury adjustment +8.8 points.
         caption: Any two teams, with the predicted margin, the win probability and the injury adjustment.
   - name: underpainting
     status: finished
