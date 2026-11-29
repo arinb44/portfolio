@@ -10,22 +10,33 @@ import { pathToFileURL } from 'node:url';
 const NFL = 'https://arinb44.github.io/NFLGamePredictorModel/'; // Streamlit run in the browser (stlite): 10-30 s to load
 const NBA = 'https://machinelearningnba-p3cxa6nsk6hgcuclcwssdx.streamlit.app/~/+/';
 const FC = 'https://arinb44.github.io/Falling-Constellations/'; // WebGL2: needs the real-GPU launch flags below
+const openThisWeek = async (page) => {
+  await page.locator('.st-key-h_this_week button').click(); // the formation's buttons carry an empty aria-label
+  await page.locator('.fw-play svg').first().waitFor({ timeout: 60_000 });
+  await page.waitForTimeout(2000);
+};
 const SHOTS = {
-  // The live dashboard's This Week view: game cards with model vs Vegas.
-  'nfl-hero': { src: NFL, out: 'src/assets/projects/nfl-predictor/varnish.png', size: [1280, 800], scale: 1.25, ready: 'text=Full breakdown', wait: 3000 },
-  // The live dashboard: the first game's "Full breakdown", a waterfall from 50% to the model's probability.
-  'nfl-waterfall': {
-    src: NFL, out: 'src/assets/projects/nfl-predictor/paint-1.png', size: [1280, 900], scale: 2, ready: 'text=Full breakdown', wait: 2000,
+  // The live dashboard's This Week view (opened from the formation home screen): the game list beside the next game's panel.
+  'nfl-hero': {
+    src: NFL, out: 'src/assets/projects/nfl-predictor/varnish.png', size: [1280, 800], scale: 1.25, ready: '.st-key-h_this_week button', wait: 1000,
     prep: async (page) => {
-      await page.getByText('Full breakdown', { exact: true }).first().click();
+      await openThisWeek(page);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(500);
+    },
+  },
+  // The same view: the selected game's "How the prediction is built" play diagram, one route per factor from 50%.
+  'nfl-waterfall': {
+    src: NFL, out: 'src/assets/projects/nfl-predictor/paint-1.png', size: [1280, 900], scale: 2, ready: '.st-key-h_this_week button', wait: 1000,
+    prep: async (page) => {
+      await openThisWeek(page);
       const head = page.getByRole('heading', { name: 'How the prediction is built' });
-      const chart = page.locator('[data-testid="stVegaLiteChart"]').first();
-      await chart.waitFor({ timeout: 60_000 });
+      const play = page.locator('.fw-play svg').first();
       await head.evaluate((h) => h.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(1500);
-      const [a, b] = [await head.boundingBox(), await chart.boundingBox()];
-      // Ends under the tick labels, above the axis title (which shares its row with the chart's own toolbar).
-      return { x: a.x - 24, y: a.y - 16, width: b.width + 48, height: b.y + b.height - a.y - 22 };
+      const [a, b] = [await head.boundingBox(), await play.boundingBox()];
+      await page.mouse.move(0, 0); // keeps the factor table's hover toolbar hidden
+      return { x: b.x - 24, y: a.y - 16, width: b.width + 48, height: b.y + b.height - a.y + 17 };
     },
   },
   // scripts/diagrams/nfl-predictor.html, from the repo README.

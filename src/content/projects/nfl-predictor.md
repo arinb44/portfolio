@@ -25,28 +25,33 @@ layers:
   - name: varnish
     status: finished
     text: >-
-      The live dashboard shows each week's games with both teams' win probabilities, the Vegas line for comparison,
-      a predicted spread and the top reasons behind each pick. It runs Streamlit in the browser on GitHub Pages
-      and updates itself three times a week.
+      The live dashboard opens on a formation: every section is a player at the line of scrimmage, and the quarterback
+      has this week's games. This Week lists every game with the model's win chance against the Vegas line and the
+      game's biggest factor. The selected game shows both teams' win probabilities, the model's spread against Vegas
+      and one sentence on what carries the pick. It runs Streamlit in the browser on GitHub Pages and updates itself
+      three times a week.
     images:
       - src: ../../assets/projects/nfl-predictor/varnish.png
         alt: >-
-          The NFL dashboard's This Week view for week 11 of 2026: game cards for Colts at Texans (25% to 75%) and
-          Cardinals at Chiefs (12% to 88%), each with a win-probability bar, the Vegas line and the predicted spread.
-        caption: The live dashboard's This Week view, captured on 18 November 2026.
+          Fourth and Why's This Week view for week 12 of 2026: a list of games with the model's picks marked right or
+          wrong, beside the Falcons at Vikings panel: Vikings 76.6% to Falcons 23.4% against Vegas 72.7%, model spread
+          MIN -9.5 against Vegas MIN -7, and the summary "Defense and home field carry the Vikings."
+        caption: The live dashboard's This Week view, captured on 29 November 2026.
   - name: paint
     status: finished
     text: >-
-      Every pick breaks down exactly. The model adds up weighted home-minus-away differences, so a waterfall can start
-      at 50% for two evenly matched teams on neutral ground and add one factor at a time until it reaches the model's
-      probability. Related features are grouped (quarterback, defense, home field, fatigue) and the steps sum exactly,
-      which a test checks. A what-if option shows how much a backup quarterback would change a game.
+      Every pick breaks down exactly. The model adds up weighted home-minus-away differences, so the dashboard draws
+      each pick as a play diagram: it starts at 50% for two evenly matched teams on neutral ground, and each factor
+      runs one route toward the team it favours, biggest first, until the line reaches the model's probability.
+      Related features are grouped (quarterback, defense, home field, fatigue) and the steps sum exactly, which a test
+      checks. A what-if option shows how much a backup quarterback would change a game.
     images:
       - src: ../../assets/projects/nfl-predictor/paint-1.png
         alt: >-
-          Waterfall chart for Colts at Texans, from 50% to 75.4% for Houston: home field +7.0, scoring and record +5.8,
-          defense +5.1, recent form +2.9, Elo +2.2, quarterback +1.8, divisional game -1.2, then smaller factors.
-        caption: The full breakdown for Colts at Texans, week 11 of 2026.
+          Play diagram for Falcons at Vikings, from 50% to 76.6% for Minnesota, with Vegas at 72.7%: defense +10.3,
+          home field +6.5, scoring and record +4.6, quarterback +3.6, offense +3.3 for Atlanta, special teams +3.0,
+          rest +2.7 for Atlanta, Elo +2.5, then smaller factors.
+        caption: How the prediction is built for Falcons at Vikings, week 12 of 2026.
   - name: underpainting
     status: finished
     text: >-
