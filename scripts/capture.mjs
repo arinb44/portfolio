@@ -42,14 +42,15 @@ const SHOTS = {
   // scripts/diagrams/nfl-predictor.html, from the repo README.
   'nfl-architecture': { src: 'nfl-predictor.html', out: 'src/assets/projects/nfl-predictor/underpainting.png', size: [1200, 800], wait: 500 },
   // The live MLB demo (Render free tier: wake it first, 30-60 s): the default matchup's prediction card.
+  // #predict skips the batter's-box home page and opens Predictions.
   'mlb-hero': {
-    src: 'https://mlb-game-predictor-sdt8.onrender.com', out: 'src/assets/projects/mlb-predictor/varnish.jpg', size: [1024, 640], scale: 1.5625,
-    ready: '#tab-predict', wait: 1000,
+    src: 'https://mlb-game-predictor-sdt8.onrender.com/#predict', out: 'src/assets/projects/mlb-predictor/varnish.jpg', size: [1024, 640], scale: 1.5625,
+    ready: '#predict-btn', wait: 1000,
     prep: async (page) => {
-      await page.getByRole('button', { name: 'Predict', exact: true }).click();
+      await page.locator('#predict-btn').click();
       await page.locator('#matchup-card').waitFor({ timeout: 60_000 });
       await page.waitForTimeout(3000); // the card's calibrating animation
-      await page.locator('#results').evaluate((r) => window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 90));
+      await page.locator('#matchup-card').evaluate((r) => window.scrollTo(0, r.getBoundingClientRect().top + scrollY - 24));
       await page.waitForTimeout(500);
     },
   },

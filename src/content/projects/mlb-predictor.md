@@ -23,15 +23,18 @@ layers:
   - name: varnish
     status: finished
     text: >-
-      The live app predicts any matchup. Pick two teams and a date and it returns a calibrated home-win probability on a
-      matchup card, with each team's recent form and Elo rating. Only team form, Elo and the starting-pitcher proxy drive
-      the prediction; the Players and Teams tabs chart this season's stats for context.
+      The live app opens on a batter's box: a strike zone with six pitches, one for each section, and picking one
+      throws it while the batter swings. Predictions takes two teams and a date and returns a calibrated home-win
+      probability on a matchup card, with each team's recent form and Elo rating. Only team form, Elo and the
+      starting-pitcher proxy drive the prediction; Players, Teams and Matchups chart this season's stats and the
+      head-to-head series for context. Model shows what moves the number, and About the data where each stat comes from.
     images:
       - src: ../../assets/projects/mlb-predictor/varnish.jpg
         alt: >-
-          Full Count's matchup card: Boston Red Sox 42.7% at New York Yankees 57.3%, at Yankee Stadium, with each team's
-          recent win percentage, runs scored over the last 10 games and Elo rating (1492 and 1532).
-        caption: The live app's prediction for Red Sox at Yankees, captured on 18 November 2026.
+          Full Count's matchup card: Boston Red Sox 42.7% at New York Yankees 57.3%, at Yankee Stadium, above a
+          probability bar that prints both percentages, and each team's recent win percentage, runs scored over the last
+          10 games and Elo rating (1492 and 1532).
+        caption: The live app's prediction for Red Sox at Yankees, captured on 29 November 2026.
   - name: paint
     status: finished
     text: >-
