@@ -172,3 +172,21 @@ test.describe('at 320 px wide', () => {
     });
   }
 });
+
+// Link previews: every page has its own title and an absolute, working 1200 x 630 JPEG.
+for (const path of PAGES) {
+  test(`${path}: link preview`, async ({ page, request }) => {
+    await page.goto(path);
+    const og = (p: string) => page.locator(`meta[property="og:${p}"]`).getAttribute('content');
+    expect(await og('title')).toBe(await page.title());
+    expect(await og('description')).toBeTruthy();
+    expect(await og('url')).toBe(`https://arin-barman.pages.dev${path}`);
+    const image = new URL((await og('image'))!);
+    expect(image.origin).toBe('https://arin-barman.pages.dev');
+    const res = await request.get(image.pathname);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toBe('image/jpeg');
+    const size = await page.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); return [i.naturalWidth, i.naturalHeight]; }, image.pathname);
+    expect(size).toEqual([1200, 630]);
+  });
+}

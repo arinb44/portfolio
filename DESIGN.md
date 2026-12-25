@@ -197,9 +197,9 @@ Reading pages sit in a centred `main` of 72rem (project pages widen to 100rem) w
 - **Below 64rem or without JS:** one column; each plate sits above its own text (row-gap 1.25rem, leaves 3.5rem apart), the index wraps to two columns.
 - **Projects index:** 64rem list of rows, 2fr plate thumbnail and 3fr text, ruled top and bottom by hairlines; one column below 48rem.
 
-**Home page:** full-viewport snap stops, the card at the left (min(30vw, 30rem), 5vw inset) over the full-bleed image; at 900px wide or 560px tall and below it becomes a plain stacked reading layout without snapping.
+**Home page:** full-viewport snap stops, the card at the left (min(30vw, 30rem), 5vw inset) over the full-bleed image; a six-step index (five projects, then Contact) is fixed along the bottom over an ink scrim, and the last stop is the contact ending over the fresco's hands. At 900px wide or 560px tall and below it becomes a plain stacked reading layout without snapping or index, each project's image above its text. Touch devices never get the opening or the video loops.
 
-Spacing is rem-based and loosely doubling (0.25, 0.5, 0.75, 1, 1.5, 2.5, 5rem), with fluid clamps for gutters and gaps. Everything must work down to 320px without horizontal scroll (except the home page, which is computer-only).
+Spacing is rem-based and loosely doubling (0.25, 0.5, 0.75, 1, 1.5, 2.5, 5rem), with fluid clamps for gutters and gaps. Everything must work down to 320px without horizontal scroll.
 
 ## Elevation & Depth
 
@@ -208,11 +208,11 @@ Flat. There are no box-shadows anywhere in the system. Depth comes from tone: th
 ### Named Rules
 **The No-Lift Rule.** Nothing casts a shadow. Separate with a hairline or a tonal well, not elevation.
 
-**The Scrim-Not-Gradient Rule.** Gradients exist only as legibility scrims of ink over full-bleed imagery (the home page's left and top scrims, the home header's fade). Never as decoration on a surface.
+**The Scrim-Not-Gradient Rule.** Gradients exist only as legibility scrims of ink over full-bleed imagery (the home page's left and top scrims, the home header's and index's fades). Never as decoration on a surface.
 
 ## Shapes
 
-Square by default: plates, wells, rules and rows have no radius. Rounding is reserved for two things: interactive pills (999px: the primary button, skip link, skip-intro and pause controls) and the 2px radius on focus outlines. The one exception is the home page's reading-layout card backing at small or zoomed viewports (12px), which exists only to keep text legible over the painting. Lines are 1px Dark Stone; the only 2px line is the on-page index segment.
+Square by default: plates, wells, rules and rows have no radius. Rounding is reserved for two things: interactive pills (999px: the primary button, skip link, skip-intro and pause controls) and the 2px radius on focus outlines. Lines are 1px Dark Stone; the only 2px line is the on-page index segment.
 
 Arrows are drawn, not typed: one 16px SVG stroke arrow (1.5px, round caps) at 0.75em, in three directions (out, left, right), inheriting the text colour.
 
@@ -247,7 +247,7 @@ Restrained and singular: one filled action per group, the rest are text links.
 - **Style:** a row ruled by hairlines; a small plate (0.5rem inset, Plate Well, hairline, 16:10 contain) beside the title (Gloock link, gold on hover), one-liner, gold inline numeral result, muted mono metadata and actions.
 
 ### Home Card
-- **Style:** text set directly over the painting, protected by ink scrims; Gloock name, Newsreader line, muted mono metadata, primary pill plus text links. At narrow or zoomed viewports it gains a 92% ink backing with a 12px radius. The pause control is an ink pill with a hairline border and a drawn bars/play glyph.
+- **Style:** text set directly over the painting, protected by ink scrims; muted mono counter, Gloock name, Newsreader line, the result sentence led by a 2rem gold numeral (with its baseline, or its context when there is none), muted mono metadata, primary pill plus text links. At narrow or zoomed viewports the image sits above the text, on plain ink. The pause control is an ink pill with a hairline border and a drawn bars/play glyph.
 
 ## Do's and Don'ts
 

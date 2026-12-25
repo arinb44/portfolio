@@ -23,6 +23,7 @@ const hero = lead.images[0];
 const coldStart = data.demo.url && (data.demo.coldStartSeconds ?? 0) > 10 ? data.demo.coldStartSeconds : undefined;
 // A project with a video plays it in the hero, with the hero image as its poster (output/project-info/plan.md, Req 7).
 const poster = data.video ? await getImage({ src: hero.src, format: 'webp', width: 1600 }) : undefined;
+const share = await getImage({ src: hero.src, format: 'jpg', width: 1200, height: 630, fit: 'cover' }); // link preview
 // The title is sized from its longest word so it fills the column without ever breaking inside a word.
 const words = data.title.split(' ');
 const fit = Math.max(...words.map((w) => w.length));
@@ -32,7 +33,7 @@ const sections = [
   { id: 'origins', label: 'Origins' },
 ];
 ---
-<Base title={data.title} description={data.oneLine}>
+<Base title={data.title} description={data.oneLine} image={{ src: share.src, alt: hero.alt }}>
   <article class="folio">
     <!-- Leaf 1: everything a reviewer needs, paired with the work. Wide screens with JS share one plate stage across all leaves. -->
     <header class="leaf">

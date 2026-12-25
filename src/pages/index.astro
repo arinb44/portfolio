@@ -23,13 +23,13 @@ const loops = new Set(projects.filter(({ id }) => existsSync(`public/projects/${
   <body>
     <button class="skip-intro" type="button">Skip intro</button>
     <a class="skip" href="#projects">Skip to the projects</a>
-    <div class="computer-only"><p><strong>This site needs a computer.</strong>It's built around a mouse or trackpad. Please open it on a laptop or desktop.</p></div>
     <!-- Each project's main image (its painted poster, if it has a loop), full screen behind its card. Decoration: the card carries the project's name and text. -->
     <div class="visuals" aria-hidden="true">
       {projects.map(({ id, data }, i) => loops.has(id)
         ? <img src={`/projects/${id}/poster.webp`} alt="" width="1600" height="900" loading={i === 0 ? 'eager' : 'lazy'} data-for={id} class={i === 0 ? 'on' : undefined} />
         : <Image src={data.layers[0].images[0].src} alt="" widths={[960, 1600]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} data-for={id} class={i === 0 ? 'on' : undefined} />
       )}
+      <img src="/creation/hands.webp" alt="" width="1600" height="900" loading="lazy" data-for="contact" />
       <!-- Painted loops (project-visuals): the video without grain, the fresco's plaster held still on top (multiply). The
            poster (grain baked in) shows under reduced motion, in the reading layout and until the video plays. -->
       {[...loops].map((id) => (
@@ -52,6 +52,11 @@ const loops = new Set(projects.filter(({ id }) => existsSync(`public/projects/${
         <li><a href={`mailto:${SITE.email}`}>Email</a></li>
       </ul></nav>
     </header>
+    <!-- Where you are among the projects; home.js marks the current one. Hidden in the reading layout, where the page simply scrolls. -->
+    <nav class="stops-index" aria-label="On this page"><ul>
+      {projects.map(({ id, data }) => <li><a href={`#${id}`}>{data.title}</a></li>)}
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
     <!-- Pause control for the moving background (WCAG 2.2.2, project-visuals #22): shown while a loop is on screen. -->
     {loops.size > 0 && (
       <button class="pause-loop" type="button" hidden>
@@ -65,10 +70,17 @@ const loops = new Set(projects.filter(({ id }) => existsSync(`public/projects/${
       <div class="stops">
         {projects.map(({ id, data }, i) => (
           <section class="stop" id={id} aria-labelledby={`t-${id}`}>
+            <!-- Reading layout only (phones, zoom): the project's image above its text, in place of the full-screen one. -->
+            {loops.has(id)
+              ? <img class="stop-image" src={`/projects/${id}/poster.webp`} alt="" width="1600" height="900" loading="lazy" />
+              : <Image class="stop-image" src={data.layers[0].images[0].src} alt="" widths={[960, 1600]} sizes="100vw" loading="lazy" />}
             <article class="card">
               <p class="count">{two(i + 1)} / {two(projects.length)}{data.featured && ' · Featured'}</p>
               <h3 id={`t-${id}`}>{data.title}</h3>
               <p class="line">{data.oneLine}</p>
+              {data.metric && (
+                <p class="result"><strong>{data.metric.value}</strong> {data.metric.label}{data.metric.baseline ? `, against ${data.metric.baseline}.` : <>. <span>{data.metric.context.charAt(0).toUpperCase() + data.metric.context.slice(1)}.</span></>}</p>
+              )}
               <p class="meta">{data.year} · {data.stack.join(', ')}</p>
               <p class="links">
                 <a class="primary" href={`/projects/${id}/`}>View project<span class="visually-hidden">: {data.title}</span></a>
@@ -79,6 +91,18 @@ const loops = new Set(projects.filter(({ id }) => existsSync(`public/projects/${
             </article>
           </section>
         ))}
+        <section class="stop ending" id="contact" aria-labelledby="t-contact">
+          <img class="stop-image" src="/creation/hands.webp" alt="" width="1600" height="900" loading="lazy" />
+          <div class="card">
+            <h2 id="t-contact">Get in touch</h2>
+            <p class="line">Email me about any of this work, or read my CV for the rest.</p>
+            <p class="links">
+              <a class="primary" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <a href={SITE.cv}>CV</a>
+              <a href={SITE.github} target="_blank" rel="noopener">GitHub<span aria-hidden="true"> ↗</span></a>
+            </p>
+          </div>
+        </section>
       </div>
     </main>
     <script>

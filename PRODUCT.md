@@ -17,7 +17,7 @@ The personal portfolio of Arin Barman, a computer science student at the Univers
 Honest, shipped engineering with an artist's eye, from the same person. Every project is live or demonstrable, keeps itself current, and reports real accuracy against honest baselines (never a flattering number without its context); and the same person makes the games, renders and generative art.
 
 ## Operating Context
-- Desktop-first: the home page is computer-only (a fresco intro and painted video loops); the other pages must work down to 320 px.
+- Desktop-first: the fresco intro and painted video loops play only on computers; phones and tablets get the home page's projects at once with still images. Every page must work down to 320 px.
 - Recruiters arrive from a resume or application link, often straight to the home page or a project page.
 - Each project page links to a live demo (some sleep and take 30–67 s to wake) and the GitHub repo.
 

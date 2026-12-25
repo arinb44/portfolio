@@ -21,21 +21,22 @@ The browser tests run Chromium on the real GPU (`playwright.config.ts` passes `-
 
 | Path | What |
 |---|---|
-| `src/pages/index.astro` | Home page: name, nav, Skip intro, each project's main image (the first `varnish` image), the opening's canvas and the 7 project cards |
+| `src/pages/index.astro` | Home page: name, nav, Skip intro, each project's main image (the first `varnish` image), the opening's canvas, the project cards with their results, the index along the bottom and the contact ending |
 | `src/scripts/intro.js` | The opening (WebGL2): the camera along God's arm, depth and focus, dust and light, the touch, the flash; once per tab |
-| `src/scripts/home.js` | Home page behaviour: the skip links and the current project's image |
+| `src/scripts/home.js` | Home page behaviour: the skip links, the current project's image and its step in the index |
 | `src/styles/creation.css` | Home page layout |
 | `public/creation/fresco.webp` | The full fresco (Wikimedia Commons, public domain), 3524 px |
+| `public/creation/hands.webp`, `share.jpg` | Crops of the fresco: the home page's ending, and the default link preview image (project pages use their own first image) |
 | `public/creation/fresco-depth.png` | Its smooth depth map (figures vs plaster), made by `output/fresco-intro/tools/make_depth.py` |
 | `src/styles/tokens.css` | Fonts, colours and type tokens for every page |
 | `src/styles/global.css` | Styles for every page except the home page |
 | `src/layouts/Base.astro`, `src/components/` | Shared layout, header, footer and project page parts |
 
-The home page needs a mouse or trackpad: phones and tablets see a short notice instead. The opening plays once per browser tab and can be skipped (Skip intro or Esc). With reduced motion, at 200–400% zoom, on a repeat visit in the same tab, without WebGL2 or JavaScript, or when the painting hasn't loaded within 4 seconds, the page opens on the projects straight away. Each project's image on the home page is the first image of its first layer, so replacing the placeholder `varnish` images changes it.
+Phones and tablets skip the opening and the video loops: the projects show at once with their still images. On a computer the opening plays once per browser tab and can be skipped (Skip intro or Esc). With reduced motion, at 200–400% zoom, on a repeat visit in the same tab, without WebGL2 or JavaScript, or when the painting hasn't loaded within 4 seconds, the page opens on the projects straight away. Each project's image on the home page is the first image of its first layer, so replacing the placeholder `varnish` images changes it.
 
 ## Your details
 
-Your name, tagline, email, GitHub link and CV path live in `src/site.ts`. The About text is in `src/pages/about.astro`, and the CV is `public/cv.pdf`. All three are placeholders until you replace them.
+Your name, tagline, email, GitHub link and CV path live in `src/site.ts`. The site's address, used in link previews, is `site` in `astro.config.mjs`. The About text is in `src/pages/about.astro`, and the CV is `public/cv.pdf`. All three are placeholders until you replace them.
 
 ## Adding or editing a project
 

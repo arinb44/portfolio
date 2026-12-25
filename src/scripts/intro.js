@@ -3,7 +3,7 @@
 // moving against the plaster and the focus pulling onto the fingers; dust drifts, light runs along the plaster's cracks to
 // the gap and rays fan out; the fingertips reach across and touch, with a spark (#33, #34). Then the camera dives into the
 // gap, the whole screen flashes warm white (#30), and at its peak the projects are simply there (#20, #22, #23). The header
-// is hidden during the opening (#32). Once per tab (#13); reduced motion, the reading layout (#14), a repeat visit, no
+// is hidden during the opening (#32). Once per tab (#13); reduced motion, the reading layout (#14), a touch device, a repeat visit, no
 // WebGL and a fresco still loading after 4 s get the projects at once.
 // Review only: ?review (replay / scrub / speed, a switch per idea), ?t=3.6 (freeze at a time), ?fx=camera,depth,light,touch.
 
@@ -130,7 +130,7 @@ export function playIntro() {
   const html = document.documentElement, canvas = document.querySelector('#intro'), flash = document.querySelector('.flash');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, review = q.has('review');
   let seen = false; try { seen = !!sessionStorage.getItem(SEEN); } catch {}
-  const atOnce = reduced || matchMedia('(max-width: 900px), (max-height: 560px)').matches || (seen && !review && !q.has('t'));
+  const atOnce = reduced || matchMedia('(max-width: 900px), (max-height: 560px), (hover: none), (pointer: coarse)').matches || (seen && !review && !q.has('t'));
   const reveal = TL.flash[1];
   let T = q.has('t') ? +q.get('t') : atOnce ? TL.end : 0, paused = q.has('t'), speed = 1, fading = false, ended = false, started = false;
   window.__intro = { startAt: null, doneAt: null, atOnce, fx: [...FX], frames: [], Ts: [] };

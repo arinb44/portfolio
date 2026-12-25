@@ -7,13 +7,14 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: { src: string; alt: string };
 }
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={title} description={description} />
+    <Head title={title} description={description} image={image} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

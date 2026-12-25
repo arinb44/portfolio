@@ -5,7 +5,6 @@ import { playIntro } from './intro.js';
 const html = document.documentElement;
 
 export function startPage() {
-  if (matchMedia('(hover: none), (pointer: coarse)').matches) return;   // computer only: the CSS notice covers the page
   const main = document.querySelector('#projects');
   const scene = playIntro();
 
@@ -17,11 +16,11 @@ export function startPage() {
   });
 
   // Painted loops (output/project-visuals/design-spec.md): a project's loop plays while it is the one on screen, unless the
-  // visitor paused it, prefers reduced motion or reads the zoomed layout (then the poster stays). The pause control
+  // visitor paused it, prefers reduced motion, is on a touch device or reads the zoomed layout (then the poster stays). The pause control
   // (WCAG 2.2.2) shows while a loop is on screen; its label says the action and follows the video.
   let current = null, userPaused = false;
   const loops = new Map([...document.querySelectorAll('.visuals .loop')].map(l => [l.dataset.loop, l]));
-  const still = matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px), (max-height: 560px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px), (max-height: 560px), (hover: none), (pointer: coarse)');
   const pause = document.querySelector('.pause-loop');
   function updateLoops() {
     for (const [id, loop] of loops) {
@@ -45,11 +44,13 @@ export function startPage() {
   pause?.addEventListener('click', () => { userPaused = !loops.get(current).querySelector('video').paused; updateLoops(); });
   still.addEventListener('change', updateLoops);
 
-  // The current project's image is the one shown.
+  // The current project's image is the one shown, and its step in the index is marked.
   const images = new Map([...document.querySelectorAll('.visuals img')].map(img => [img.dataset.for, img]));
+  const steps = [...document.querySelectorAll('.stops-index a')];
   const io = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) {
       for (const [id, img] of images) img.classList.toggle('on', id === e.target.id);
+      for (const a of steps) a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
       current = e.target.id; updateLoops();
     }
   }, { threshold: .6 });
