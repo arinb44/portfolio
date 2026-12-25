@@ -7,13 +7,26 @@ import '../styles/tokens.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Link preview image, 1200 x 630; the fresco's hands by default. */
+  image?: { src: string; alt: string };
 }
-const { title, description = SITE.tagline } = Astro.props;
+const { title, description = SITE.tagline, image = { src: '/creation/share.jpg', alt: "Detail of Michelangelo's The Creation of Adam: two hands about to touch" } } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title ? `${title} · ${SITE.name}` : SITE.name}</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+<meta property="og:image" content={new URL(image.src, Astro.site)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={image.alt} />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href={gloock} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={newsreader} as="font" type="font/woff2" crossorigin />

@@ -52,15 +52,15 @@ test('keyboard: tabbing into the nav during the opening shows the header on a so
 
 test('the 5 stops come from the content collection, featured first, with working links', async ({ page, request }) => {
   await page.goto('/');
-  const stops = page.locator('.stop');
+  const stops = page.locator('.stop:not(.ending)');
   expect(await stops.evaluateAll((els) => els.map((el) => el.id))).toEqual(SLUGS);
   await expect(stops.first().locator('.count')).toHaveText('01 / 05 · Featured');
   await expect(stops.last().locator('.count')).toHaveText('05 / 05');
-  const hrefs = await page.locator('a.primary').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+  const hrefs = await page.locator('.stop:not(.ending) a.primary').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
   expect(hrefs).toEqual(SLUGS.map((s) => `/projects/${s}/`));
   for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
-  // One image per project, in the same order, behind the cards.
-  expect(await page.locator('.visuals img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('data-for')))).toEqual(SLUGS);
+  // One image per project, in the same order, behind the cards; then the ending's.
+  expect(await page.locator('.visuals img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('data-for')))).toEqual([...SLUGS, 'contact']);
 });
 
 test('keyboard: Skip intro is the first Tab stop; the second skips to the projects and focuses the featured one', async ({ page }) => {
@@ -119,6 +119,49 @@ test('the image behind the cards follows the project in view', async ({ page }) 
   await expect(page.locator('.visuals img.on')).toHaveAttribute('data-for', 'nba-predictor');
   await expect(page.locator('.visuals img.on')).toHaveCount(1);
 });
+
+test('cards carry the result with its baseline, or its context when there is none', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#nfl-predictor .result')).toHaveText('65.5% winner accuracy, against 53.7% for always picking the home team.');
+  await expect(page.locator('#mlb-predictor .result')).toContainText('57.8% winner accuracy. Walk-forward backtest');
+  await expect(page.locator('.result')).toHaveCount(3);
+});
+
+test('the index marks the project in view and jumps to any stop, ending with contact', async ({ page }) => {
+  await page.goto('/');
+  const index = page.getByRole('navigation', { name: 'On this page' });
+  await expect(index).toBeHidden(); // not during the opening
+  await page.keyboard.press('Escape');
+  await expect(page.locator(html)).toHaveClass(/revealed/, SHOWCASE);
+  await expect(index.locator('[aria-current]')).toHaveText('Fourth and Why');
+  await index.getByRole('link', { name: 'Nightfall' }).click();
+  await expect(index.locator('[aria-current]')).toHaveText('Nightfall');
+  await index.getByRole('link', { name: 'Contact' }).click();
+  await expect(index.locator('[aria-current]')).toHaveText('Contact');
+  await expect(page.locator('.pause-loop')).toBeHidden();
+  const hrefs = await page.locator('#contact a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(hrefs).toEqual(['mailto:barmanar@umich.edu', '/cv.pdf', 'https://github.com/arinb44']);
+  expect(await axe(page)).toEqual([]);
+});
+
+// The index is fixed along the bottom: no card may run under it at common laptop sizes.
+for (const [width, height] of [[1024, 700], [1280, 600], [1280, 720], [1440, 900]]) {
+  test(`${width}x${height}: every card clears the header and the index`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const overlaps = await page.evaluate(() => {
+      const top = document.querySelector('.site .tagline')!.getBoundingClientRect().bottom;
+      const bottom = document.querySelector('.stops-index ul')!.getBoundingClientRect().top;
+      return [...document.querySelectorAll('.stop')].flatMap((stop) => {
+        stop.scrollIntoView({ block: 'start', behavior: 'instant' });
+        const r = stop.querySelector('.card')!.getBoundingClientRect();
+        return r.top < top || r.bottom > bottom ? [`${stop.id}: ${r.top}-${r.bottom} outside ${top}-${bottom}`] : [];
+      });
+    });
+    expect(overlaps).toEqual([]);
+  });
+}
 
 // Painted loops (output/project-visuals): public/projects/<slug>/loop.webm plays behind that project's card.
 test('the NBA stop plays its painted loop; the pause control shows with it and stops it', async ({ page }) => {
@@ -202,12 +245,30 @@ test('zoomed in (720 px wide): reading layout, no opening, no sideways scroll', 
 test.describe('on a touch device', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-  test('the computer-only notice shows and the opening does not start', async ({ page }) => {
+  test('the projects show at once with their still images: no opening, no video, no sideways scroll', async ({ page }) => {
+    const heavy: string[] = [];
+    page.on('request', (r) => /fresco|loop\./.test(r.url()) && heavy.push(r.url()));
     await page.goto('/');
-    await expect(page.getByText('This site needs a computer.')).toBeVisible();
-    await page.waitForTimeout(500);
-    await expect(page.locator(html)).not.toHaveClass(/revealed|intro/);
-    expect(await page.locator('#intro').evaluate((c: HTMLCanvasElement) => c.width)).toBe(300); // never sized: not started
+    await expect(page.locator(html)).toHaveClass(/revealed/);
+    await expect(page.locator(html)).not.toHaveClass(/intro/);
+    for (const id of [...SLUGS, 'contact']) {
+      const image = page.locator(`#${id} .stop-image`);
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.naturalWidth), id).toBeGreaterThan(0);
+      await expect(page.locator(`#${id} a.primary`)).toBeVisible();
+    }
+    expect(heavy).toEqual([]);
+    expect(await axe(page)).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 640 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('a large tablet keeps the full-screen layout, without the opening or video', async ({ page }) => {
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await page.goto('/');
+    await expect(page.locator(html)).toHaveClass(/revealed/);
+    await expect(page.locator('.visuals img.on')).toBeVisible();
+    await expect(page.locator('.pause-loop')).toBeHidden();
   });
 });
 
