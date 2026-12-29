@@ -5,7 +5,7 @@ oneLine: "A Godot horror game: hunt a wendigo through a forest at night before i
 role: "Solo: all the GDScript and the level; the 3D models are free-to-use assets."
 stack: [Godot, GDScript]
 year: 2024
-order: 4
+order: 5
 demo:
   kind: video
 repo: https://github.com/arinb44/Nightfall

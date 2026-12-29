@@ -8,7 +8,7 @@ const projects = await getProjects();
 // Featured first, then `order`, as on the home page.
 const rows = [...projects.filter((p) => p.data.featured), ...projects.filter((p) => !p.data.featured)];
 ---
-<Base title="Projects" description="Five projects: three game predictors, a horror game and a generative art piece.">
+<Base title="Projects" description="Six projects: three game predictors, a stock research pipeline, a horror game and a generative art piece.">
   <div class="folio-index">
     <h1>Projects</h1>
     <ul class="index-list" aria-label="All projects">

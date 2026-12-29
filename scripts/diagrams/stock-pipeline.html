@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Tide Table (stock research pipeline) architecture. Source: README, migrations/ and src/pipeline/ of github.com/arinb44/AdvancedStockResearchPipeline. -->
+<html lang="en">
+<head><meta charset="utf-8"><link rel="stylesheet" href="diagram.css"><style>.step { gap: 18px; } .step ul { font-size: 21px; gap: 14px; }</style></head>
+<body>
+  <h1>Every value remembers when it became public</h1>
+  <div class="flow">
+    <div class="step">
+      <h2>Free sources</h2>
+      <ul><li>Ships at 45 ports and 28 straits</li><li>Wikipedia page views</li><li>Online sales and SEC filings</li><li>Share and commodity prices</li><li><code>connectors/</code></li></ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <h2>Queue in Postgres</h2>
+      <ul><li>One job per port, ticker or article</li><li>Workers claim, retry and resume</li><li>Never above a source's rate limit</li><li><code>queue.py</code> <code>worker.py</code></li></ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step key">
+      <h2>Walk-forward test</h2>
+      <ul><li>One ridge regression per time span</li><li>Trained only on finished past returns</li><li>Judged against “no change”</li><li>2026 kept aside, scored once</li><li><code>forecast.py</code></li></ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <h2>Dashboard</h2>
+      <ul><li>Price matrix with its backtest</li><li>Supply chain map</li><li>Ship traffic</li><li>Lead-lag tests and data health</li><li><code>dashboard/</code></li></ul>
+    </div>
+  </div>
+  <div class="band">
+    <div><b>No look-ahead.</b> Each value has two dates: the day it describes and the day it was published. A test changes later data and checks that earlier forecasts stay identical.</div>
+    <div><b>Not fooled by noise.</b> On random prices the model may claim skill in at most 5% of cells. A planted pattern must be found.</div>
+  </div>
+</body>
+</html>

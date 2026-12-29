@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 // Featured first, then `order` (design decision #3).
-const SLUGS = ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'nightfall', 'falling-constellations'];
+const SLUGS = ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'stock-pipeline', 'nightfall', 'falling-constellations'];
 const html = 'html';
 // The opening (src/scripts/intro.js) runs 4.7 s once the fresco has loaded.
 const SHOWCASE = { timeout: 15_000 };
@@ -54,8 +54,8 @@ test('the 5 stops come from the content collection, featured first, with working
   await page.goto('/');
   const stops = page.locator('.stop:not(.ending)');
   expect(await stops.evaluateAll((els) => els.map((el) => el.id))).toEqual(SLUGS);
-  await expect(stops.first().locator('.count')).toHaveText('01 / 05 · Featured');
-  await expect(stops.last().locator('.count')).toHaveText('05 / 05');
+  await expect(stops.first().locator('.count')).toHaveText('01 / 06 · Featured');
+  await expect(stops.last().locator('.count')).toHaveText('06 / 06');
   const hrefs = await page.locator('.stop:not(.ending) a.primary').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
   expect(hrefs).toEqual(SLUGS.map((s) => `/projects/${s}/`));
   for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
@@ -124,7 +124,7 @@ test('cards carry the result with its baseline, or its context when there is non
   await page.goto('/');
   await expect(page.locator('#nfl-predictor .result')).toHaveText('65.5% winner accuracy, against 53.7% for always picking the home team.');
   await expect(page.locator('#mlb-predictor .result')).toContainText('57.8% winner accuracy. Walk-forward backtest');
-  await expect(page.locator('.result')).toHaveCount(3);
+  await expect(page.locator('.result')).toHaveCount(4);
 });
 
 test('the index marks the project in view and jumps to any stop, ending with contact', async ({ page }) => {
@@ -277,7 +277,7 @@ test.describe('with JavaScript off', () => {
 
   test('the finished page shows: all 5 projects over the first project\'s image', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /^View project/ })).toHaveCount(5);
+    await expect(page.getByRole('link', { name: /^View project/ })).toHaveCount(6);
     await expect(page.getByRole('heading', { level: 3, name: 'Fourth and Why' })).toBeVisible();
     await expect(page.locator('.visuals img').first()).toBeVisible();
   });

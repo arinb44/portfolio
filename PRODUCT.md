@@ -11,7 +11,7 @@ web
 - **Peers and professors** (Michigan Edge members, classmates, faculty) looking at the work itself.
 
 ## Product Purpose
-The personal portfolio of Arin Barman, a computer science student at the University of Michigan (BSE, expected May 2028). It shows five projects so a visitor can judge the work quickly and then reach Arin. Success means interviews: a visitor finishes convinced enough to email Arin or move the application forward.
+The personal portfolio of Arin Barman, a computer science student at the University of Michigan (BSE, expected May 2028). It shows six projects so a visitor can judge the work quickly and then reach Arin. Success means interviews: a visitor finishes convinced enough to email Arin or move the application forward.
 
 ## Positioning
 Honest, shipped engineering with an artist's eye, from the same person. Every project is live or demonstrable, keeps itself current, and reports real accuracy against honest baselines (never a flattering number without its context); and the same person makes the games, renders and generative art.
@@ -23,7 +23,7 @@ Honest, shipped engineering with an artist's eye, from the same person. Every pr
 
 ## Capabilities and Constraints
 - Astro static site; content in `src/content/projects/*.md` with a fixed schema (hero, metric, role, stack, links, then Key features and results, Architecture, Origins, each with text and an image).
-- Projects, in order: Fourth and Why (NFL), Full Count (MLB), The Tip Off (NBA), Nightfall (Godot game), Falling Constellations (generative art). NFL is featured.
+- Projects, in order: Fourth and Why (NFL), Full Count (MLB), The Tip Off (NBA), Tide Table (stock research pipeline), Nightfall (Godot game), Falling Constellations (generative art). NFL is featured.
 - WCAG 2.2 AA (axe in the test suite), no sideways scroll at 320 px, reduced-motion respected, keyboard order tested.
 - No deployment or host is set up yet (undecided).
 

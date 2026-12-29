@@ -15,6 +15,21 @@ const openThisWeek = async (page) => {
   await page.locator('.fw-play svg').first().waitFor({ timeout: 60_000 });
   await page.waitForTimeout(2000);
 };
+// Streamlit's own header covers the top of the page, so stop 80 px short of it.
+const belowHeader = async (page, target) => {
+  await target.evaluate((h) => { h.scrollIntoView({ block: 'start' }); document.querySelector('[data-testid="stMain"]').scrollBy(0, -80); });
+  await page.waitForTimeout(1500);
+};
+// A chart of the stock dashboard, from its heading down to the end of the drawing.
+const stockChart = async (page, title) => {
+  const head = page.getByText(title).first();
+  await belowHeader(page, head);
+  const a = await head.boundingBox();
+  const charts = await page.locator('[data-testid="stVegaLiteChart"]').all();
+  const boxes = (await Promise.all(charts.map((c) => c.boundingBox()))).filter((b) => b && b.y > a.y);
+  const b = boxes.sort((p, q) => p.y - q.y)[0];
+  return { x: b.x - 16, y: a.y - 12, width: b.width + 32, height: b.y + b.height - a.y + 20 };
+};
 const SHOTS = {
   // The live dashboard's This Week view (opened from the formation home screen): the game list beside the next game's panel.
   'nfl-hero': {
@@ -95,6 +110,30 @@ const SHOTS = {
   // scripts/diagrams/nightfall.html and nightfall-wendigo.html, from the Nightfall repo's GDScript files.
   'nightfall-architecture': { src: 'nightfall.html', out: 'src/assets/projects/nightfall/underpainting.png', size: [1200, 800], wait: 500 },
   'nightfall-wendigo': { src: 'nightfall-wendigo.html', out: 'src/assets/projects/nightfall/underdrawing-1.png', size: [1200, 800], wait: 500 },
+  // The stock dashboard has no public demo. Start it in its own repo first: uv run streamlit run src/pipeline/dashboard/app.py --server.port 8502
+  'stock-hero': {
+    src: 'http://localhost:8502/', out: 'src/assets/projects/stock-pipeline/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=The untouched period', wait: 3000,
+    prep: async (page) => {
+      await belowHeader(page, page.getByText('Likely range by trading days ahead'));
+    },
+  },
+  // The same page: the 20-day ranges given in the past for its first choice, Amazon.
+  'stock-ranges': {
+    src: 'http://localhost:8502/', out: 'src/assets/projects/stock-pipeline/paint-1.png', size: [1280, 900], scale: 2, ready: 'text=The untouched period', wait: 3000,
+    prep: async (page) => stockChart(page, 'ranges given in the past'),
+  },
+  // The Lead-lag tests page: Wikipedia page views against the next 5 trading days.
+  'stock-tests': {
+    src: 'http://localhost:8502/tests', out: 'src/assets/projects/stock-pipeline/underdrawing-1.png', size: [1280, 900], scale: 2, ready: 'text=The samples behind one test', wait: 3000,
+    prep: async (page) => {
+      await page.getByRole('combobox').first().click();
+      await page.getByRole('option', { name: 'Wikipedia page views' }).click();
+      await page.waitForTimeout(3000);
+      return stockChart(page, 'Wikipedia page views: correlation');
+    },
+  },
+  // scripts/diagrams/stock-pipeline.html, from the repo README and source.
+  'stock-architecture': { src: 'stock-pipeline.html', out: 'src/assets/projects/stock-pipeline/underpainting.png', size: [1200, 800], wait: 500 },
   // scripts/diagrams/nba-predictor.html, from the repo README and workflows.
   'nba-architecture': { src: 'nba-predictor.html', out: 'src/assets/projects/nba-predictor/underpainting.png', size: [1200, 800], wait: 500 },
 };
