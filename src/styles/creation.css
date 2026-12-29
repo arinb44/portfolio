@@ -91,7 +91,7 @@ html.revealed .stops { visibility: visible; opacity: 1; }   /* no fade-in: the p
 .stops-index { position: fixed; inset: auto 0 0; z-index: 2; padding: 4rem 12rem 1.5rem 5vw; pointer-events: none;
                background: linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 40%, transparent); }
 html:not(.revealed) .stops-index { display: none; }
-.stops-index ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; font: .8125rem/1.4 var(--font-label); }
+.stops-index ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .75rem; margin: 0; padding: 0; list-style: none; font: .8125rem/1.4 var(--font-label); }
 .stops-index a { display: block; min-height: 2.9rem; padding-top: .6rem; border-top: 2px solid var(--line); color: var(--muted); text-decoration: none; pointer-events: auto; }
 .stops-index a:hover { color: var(--text); }
 .stops-index a[aria-current] { border-color: var(--accent); color: var(--text); }
