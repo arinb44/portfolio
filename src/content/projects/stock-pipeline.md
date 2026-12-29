@@ -9,7 +9,7 @@ order: 4
 series: prediction
 demo:
   kind: none
-repo: https://github.com/arinb44/AdvancedStockResearchPipeline
+repo: https://github.com/arinb44/tide-table
 metric:
   value: 80–86%
   label: of 2026 prices landed in range
