@@ -5,7 +5,7 @@ oneLine: Antique star-atlas constellations fall over a slowly turning spiral gal
 role: "Solo: the constellation generator, the WebGL2 galaxy and sky, the Canvas 2D atlas layer and the tests."
 stack: [JavaScript, Canvas 2D, WebGL2, Bun]
 year: 2026
-order: 5
+order: 6
 demo:
   url: https://arinb44.github.io/Falling-Constellations/
   kind: live

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const GITHUB = 'https://github.com/arinb44';
 const HEADER = ['#main', '/', '/projects/', '/about/', '/cv.pdf', 'mailto:barmanar@umich.edu']; // skip link, name, nav
-const SLUGS = ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'nightfall', 'falling-constellations']; // output/project-lineup
+const SLUGS = ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'stock-pipeline', 'nightfall', 'falling-constellations']; // output/project-lineup
 const PAGES = ['/', '/projects/', '/about/', ...SLUGS.map((s) => `/projects/${s}/`)];
 
 const axe = async (page: Page) => {
@@ -36,7 +36,7 @@ for (const path of [...PAGES, '/no-such-panel/']) {
 }
 
 // Pages whose info is real (output/project-info): no TODO or placeholder left in the text or any alt.
-const FINISHED: string[] = ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'falling-constellations', 'nightfall'];
+const FINISHED: string[] = ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'stock-pipeline', 'falling-constellations', 'nightfall'];
 for (const path of ['/', '/projects/', '/about/', ...FINISHED.map((s) => `/projects/${s}/`)]) {
   test(`${path}: no TODO or placeholder left`, async ({ page }) => {
     await page.goto(path);
@@ -78,7 +78,7 @@ test('every internal link resolves', async ({ page, request }) => {
 test('prev/next follow the project order and wrap', async ({ page }) => {
   await page.goto('/projects/nba-predictor/');
   await expect(page.locator('a[rel=prev]').first()).toHaveAttribute('href', '/projects/mlb-predictor/');
-  await expect(page.locator('a[rel=next]').first()).toHaveAttribute('href', '/projects/nightfall/');
+  await expect(page.locator('a[rel=next]').first()).toHaveAttribute('href', '/projects/stock-pipeline/');
   await page.goto('/projects/falling-constellations/');
   await expect(page.locator('a[rel=next]').first()).toHaveAttribute('href', '/projects/nfl-predictor/');
 });
@@ -89,7 +89,7 @@ test('project page tab order: result first, prev/next after the content', async 
     ...HEADER,
     'https://machinelearningnba-p3cxa6nsk6hgcuclcwssdx.streamlit.app', 'https://github.com/arinb44/MachineLearningNBA',
     '#overview', '#key-features', '#architecture', '#origins', // on this page
-    '/projects/mlb-predictor/', '/projects/nightfall/', // prev, next
+    '/projects/mlb-predictor/', '/projects/stock-pipeline/', // prev, next
     GITHUB, '/about/#credits', // footer
   ]);
 });
@@ -155,10 +155,10 @@ test.describe('with JavaScript off', () => {
     await page.goto('/');
     await page.getByRole('link', { name: /View project.*The Tip Off/ }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Tip Off');
-    await page.getByRole('link', { name: 'Next: Nightfall' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nightfall');
+    await page.getByRole('link', { name: 'Next: Tide Table' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tide Table');
     await page.getByRole('link', { name: 'Projects', exact: true }).click();
-    await expect(page.getByRole('list', { name: 'All projects' }).getByRole('listitem')).toHaveCount(5);
+    await expect(page.getByRole('list', { name: 'All projects' }).getByRole('listitem')).toHaveCount(6);
   });
 });
 
