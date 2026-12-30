@@ -8,7 +8,8 @@ year: 2026
 order: 4
 series: prediction
 demo:
-  kind: none
+  url: https://arinb44.github.io/tide-table/
+  kind: live
 repo: https://github.com/arinb44/tide-table
 metric:
   value: 80–86%
@@ -25,7 +26,8 @@ layers:
       The dashboard opens on a price matrix: 13 stocks grouped into 4 industries, and where each could stand 5, 20 and 60
       trading days ahead. A stronger blue means a wider range, so less is known. Clicking a cell shows the last year's
       price, the ranges ahead and how such ranges did in the past. Other pages map cargo at 45 ports and 28 straits, and
-      test whether ships, page views or online sales move before share prices do.
+      test whether ships, page views or online sales move before share prices do. The demo is a frozen snapshot of the ranges
+      and their record; the full dashboard runs on my computer.
     images:
       - src: ../../assets/projects/stock-pipeline/varnish.jpg
         alt: >-
