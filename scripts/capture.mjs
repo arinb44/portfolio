@@ -110,7 +110,7 @@ const SHOTS = {
   // scripts/diagrams/nightfall.html and nightfall-wendigo.html, from the Nightfall repo's GDScript files.
   'nightfall-architecture': { src: 'nightfall.html', out: 'src/assets/projects/nightfall/underpainting.png', size: [1200, 800], wait: 500 },
   'nightfall-wendigo': { src: 'nightfall-wendigo.html', out: 'src/assets/projects/nightfall/underdrawing-1.png', size: [1200, 800], wait: 500 },
-  // The stock dashboard has no public demo. Start it in its own repo first: uv run streamlit run src/pipeline/dashboard/app.py --server.port 8502
+  // The public demo is only a snapshot, so these come from the full dashboard. Start it in its own repo first: uv run streamlit run src/pipeline/dashboard/app.py --server.port 8502
   'stock-hero': {
     src: 'http://localhost:8502/', out: 'src/assets/projects/stock-pipeline/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=The untouched period', wait: 3000,
     prep: async (page) => {
