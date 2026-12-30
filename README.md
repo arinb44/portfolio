@@ -46,6 +46,7 @@ Each project is one Markdown file in `src/content/projects/`; the file name is t
 - **Images:** put them in `src/assets/projects/<slug>/`. If you swap a placeholder for real art, rewrite its `alt` too.
 - **Order:** `order` sets the order on the home page (after the featured project), in the projects table and for prev/next.
 - **Featured:** exactly one project has `featured: true`; it is the first project on the home page.
+- **Home page:** `home: false` keeps a project off the home page (its card, image, loop and index step); its own page, its row in the projects table and its prev/next links stay.
 - **Draft:** `draft: true` means the facts still need checking; search for `TODO` to find the gaps.
 
 ## Credits

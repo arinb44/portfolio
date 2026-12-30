@@ -5,7 +5,7 @@ oneLine: Predicts NBA winners, margins and calibrated win probabilities.
 role: "Solo project for Michigan Edge, the University of Michigan sports analytics club: data, features, model and calibration, the Streamlit app and the weekly data job."
 stack: [Python, scikit-learn, Streamlit, Plotly, Docker]
 year: 2026
-order: 3
+order: 4
 series: prediction
 demo:
   url: https://machinelearningnba-p3cxa6nsk6hgcuclcwssdx.streamlit.app

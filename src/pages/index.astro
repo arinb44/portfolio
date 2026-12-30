@@ -6,8 +6,8 @@ import { getProjects } from '../lib/projects';
 import { SITE } from '../site';
 import '../styles/creation.css';
 
-// Featured first, then `order` (design decision #3).
-const sorted = await getProjects();
+// Featured first, then `order` (design decision #3), without the projects set to `home: false`.
+const sorted = (await getProjects()).filter((p) => p.data.home);
 const projects = [...sorted.filter((p) => p.data.featured), ...sorted.filter((p) => !p.data.featured)];
 const two = (n: number) => String(n).padStart(2, '0');
 // A painted loop plays behind a project's card when public/projects/<slug>/loop.webm exists (project-visuals #26).
