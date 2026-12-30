@@ -55,7 +55,7 @@ Tide Table (slug `stock-pipeline`) becomes the first, featured project on the ho
 - **Frames, painter rounds, intermediates:** `art-src/project-visuals/tide/` (git-ignored)
 
 ## Version Control
-- **Branch:** `swarm/20261230-tide-table-spotlight-p1-a2`, cut from `origin/main`. Committed locally, not pushed by this agent.
+- **Branch:** a working branch cut from `main`; merged after the user picked this scene over a cargo ship.
 - **Attribution:** no Claude / AI markers in commits.
 
 ## Success Criteria
