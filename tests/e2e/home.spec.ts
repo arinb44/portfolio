@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Featured first, then `order` (design decision #3).
-const SLUGS = ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'stock-pipeline', 'nightfall', 'falling-constellations'];
+// Featured first, then `order` (design decision #3); Falling Constellations is off the home page (`home: false`).
+const SLUGS = ['stock-pipeline', 'nfl-predictor', 'mlb-predictor', 'nba-predictor', 'nightfall'];
 const html = 'html';
 // The opening (src/scripts/intro.js) runs 4.7 s once the fresco has loaded.
 const SHOWCASE = { timeout: 15_000 };
@@ -36,7 +36,7 @@ test('the opening ends on its own: name, nav and the first project appear at onc
   await expect(page.getByRole('navigation', { name: 'Site' }).getByRole('link')).toHaveText(['Projects', 'About', 'CV', 'Email']);
   await expect(page.locator('#intro')).toBeHidden(SHOWCASE); // removed once the projects are live
   await expect(page.getByRole('button', { name: 'Skip intro' })).toBeHidden();
-  await expect(page.locator('.visuals img.on')).toHaveAttribute('data-for', 'nfl-predictor');
+  await expect(page.locator('.visuals img.on')).toHaveAttribute('data-for', 'stock-pipeline');
   await expect(page.locator('.flash')).toHaveCSS('opacity', '0'); // the flash has cleared, so axe measures the real colours
   expect(await axe(page)).toEqual([]);
 });
@@ -54,8 +54,8 @@ test('the 5 stops come from the content collection, featured first, with working
   await page.goto('/');
   const stops = page.locator('.stop:not(.ending)');
   expect(await stops.evaluateAll((els) => els.map((el) => el.id))).toEqual(SLUGS);
-  await expect(stops.first().locator('.count')).toHaveText('01 / 06 · Featured');
-  await expect(stops.last().locator('.count')).toHaveText('06 / 06');
+  await expect(stops.first().locator('.count')).toHaveText('01 / 05 · Featured');
+  await expect(stops.last().locator('.count')).toHaveText('05 / 05');
   const hrefs = await page.locator('.stop:not(.ending) a.primary').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
   expect(hrefs).toEqual(SLUGS.map((s) => `/projects/${s}/`));
   for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
@@ -71,7 +71,7 @@ test('keyboard: Skip intro is the first Tab stop; the second skips to the projec
   await expect(page.locator(':focus')).toHaveText('Skip to the projects');
   await page.keyboard.press('Enter');
   await expect(page.locator(html)).toHaveClass(/revealed/, SHOWCASE);
-  await expect(page.locator(':focus')).toHaveAttribute('href', '/projects/nfl-predictor/');
+  await expect(page.locator(':focus')).toHaveAttribute('href', '/projects/stock-pipeline/');
   await expect(page.locator('.stops')).toHaveCSS('opacity', '1');
   expect(await axe(page)).toEqual([]);
 });
@@ -133,7 +133,8 @@ test('the index marks the project in view and jumps to any stop, ending with con
   await expect(index).toBeHidden(); // not during the opening
   await page.keyboard.press('Escape');
   await expect(page.locator(html)).toHaveClass(/revealed/, SHOWCASE);
-  await expect(index.locator('[aria-current]')).toHaveText('Fourth and Why');
+  await expect(index.getByRole('link')).toHaveText(['Tide Table', 'Fourth and Why', 'Full Count', 'The Tip Off', 'Nightfall', 'Contact']);
+  await expect(index.locator('[aria-current]')).toHaveText('Tide Table');
   await index.getByRole('link', { name: 'Nightfall' }).click();
   await expect(index.locator('[aria-current]')).toHaveText('Nightfall');
   await index.getByRole('link', { name: 'Contact' }).click();
@@ -181,16 +182,34 @@ test('the NBA stop plays its painted loop; the pause control shows with it and s
   await expect(loop).not.toHaveClass(/\bon\b/);
 });
 
-test('the first stop (NFL) plays its painted loop once the opening is over', async ({ page }) => {
+test('the first stop (Tide Table) plays its painted loop once the opening is over', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.pause-loop')).toBeHidden(); // nothing to pause during the opening
   await page.getByRole('link', { name: 'Skip to the projects' }).click();
   await expect(page.locator(html)).toHaveClass(/revealed/, SHOWCASE);
-  const video = page.locator('.loop[data-loop="nfl-predictor"] video');
+  const video = page.locator('.loop[data-loop="stock-pipeline"] video');
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0), SHOWCASE).toBe(true);
   await expect(page.getByRole('button', { name: 'Pause the background video' })).toBeVisible();
-  await expect(page.locator('.visuals img.on')).toHaveAttribute('src', '/projects/nfl-predictor/poster.webp');
+  await expect(page.locator('.visuals img.on')).toHaveAttribute('src', '/projects/stock-pipeline/poster.webp');
   expect(await axe(page)).toEqual([]);
+});
+
+test('Falling Constellations is off the home page, but keeps its page and the last row of /projects/', async ({ page, request }) => {
+  const art: string[] = [];
+  page.on('request', (r) => /projects\/falling-constellations/.test(r.url()) && art.push(r.url()));
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Skip to the projects' }).click();
+  await expect(page.locator(html)).toHaveClass(/revealed/, SHOWCASE);
+  for (const id of [...SLUGS, 'contact']) {
+    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    await expect(page.locator('.visuals img.on')).toHaveAttribute('data-for', id);
+  }
+  await expect(page.locator('#falling-constellations, [href*="falling-constellations" i], [data-for="falling-constellations"], [data-loop="falling-constellations"]')).toHaveCount(0);
+  expect(art).toEqual([]);
+  expect((await request.get('/projects/falling-constellations/')).status()).toBe(200);
+  await page.goto('/projects/');
+  const rows = await page.locator('.index-row h2 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(rows).toEqual([...SLUGS, 'falling-constellations'].map((s) => `/projects/${s}/`));
 });
 
 test('reduced motion: the NBA loop stays on its poster, with no pause control', async ({ page }) => {
@@ -212,12 +231,18 @@ test('once per tab: after the opening, a reload goes straight to the projects', 
   await expect(page.locator(html)).not.toHaveClass(/intro/);
 });
 
-test('reduced motion: the projects at once, no opening', async ({ page }) => {
+test('reduced motion: the projects at once, no opening, the first loop on its poster', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator(html)).toHaveClass(/revealed/);
   await expect(page.locator(html)).not.toHaveClass(/intro/);
-  await expect(page.getByRole('heading', { level: 3, name: 'Fourth and Why' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Tide Table' })).toBeVisible();
+  const loop = page.locator('.loop[data-loop="stock-pipeline"]');
+  await expect(loop).toHaveClass(/\bon\b/);
+  await page.waitForTimeout(500);
+  expect(await loop.locator('video').evaluate((v: HTMLVideoElement) => v.paused && v.currentTime === 0)).toBe(true);
+  await expect(loop.locator('video')).toHaveAttribute('poster', '/projects/stock-pipeline/poster.webp');
+  await expect(page.locator('.pause-loop')).toBeHidden();
 });
 
 test('no WebGL2: the projects at once over the first project\'s image', async ({ page }) => {
@@ -240,6 +265,8 @@ test('zoomed in (720 px wide): reading layout, no opening, no sideways scroll', 
   await expect(page.locator(html)).not.toHaveClass(/intro/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(720);
   await expect(page.locator('header.site')).toHaveCSS('position', 'relative');
+  await expect(page.locator('#stock-pipeline .stop-image')).toBeVisible();
+  await expect(page.locator('#stock-pipeline .stop-image')).toHaveAttribute('src', '/projects/stock-pipeline/poster.webp');
 });
 
 test.describe('on a touch device', () => {
@@ -277,8 +304,9 @@ test.describe('with JavaScript off', () => {
 
   test('the finished page shows: all 5 projects over the first project\'s image', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /^View project/ })).toHaveCount(6);
-    await expect(page.getByRole('heading', { level: 3, name: 'Fourth and Why' })).toBeVisible();
-    await expect(page.locator('.visuals img').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /^View project/ })).toHaveCount(SLUGS.length);
+    await expect(page.getByRole('heading', { level: 3, name: 'Tide Table' })).toBeVisible();
+    await expect(page.locator('.visuals img.on')).toBeVisible();
+    await expect(page.locator('.visuals img.on')).toHaveAttribute('src', '/projects/stock-pipeline/poster.webp');
   });
 });

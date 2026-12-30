@@ -6,6 +6,7 @@ role: "Solo: the constellation generator, the WebGL2 galaxy and sky, the Canvas 
 stack: [JavaScript, Canvas 2D, WebGL2, Bun]
 year: 2026
 order: 6
+home: false
 demo:
   url: https://arinb44.github.io/Falling-Constellations/
   kind: live
