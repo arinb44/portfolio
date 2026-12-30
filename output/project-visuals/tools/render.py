@@ -130,6 +130,11 @@ PROJECTS = {
     # Painted from the lossless PNG frames: the MP4's compression blocks in the near-black show once lifted.
     'nightfall': dict(src='art-src/project-visuals/nightfall/frames/stalked_%04d.png', frames=240, crop='crop=1600:900:0:0', logos=[], posters=(150,),
                      lift=.5, glints=2, seamless=True),
+    # Tide Table: the rendered 10 s seamless loop (output/tide-table-art), already 1600 x 900 at 24 fps: full frame.
+    # soften: the render has almost no noise of its own, so patches that flip on the waves' fine edges would add flicker
+    # (1.07x the source without it).
+    'tide': dict(src='art-src/project-visuals/tide/frames/tide_%04d.png', frames=240, crop='crop=1600:900:0:0', logos=[], posters=(35,),
+                 soften=2.8, seamless=True),
 }
 # soften: blur before the paint patches (a field of point stars otherwise paints as square tiles).
 # stars: thin bright detail (stars, constellation lines) the patches erase, laid back on top as gilding, x this gain.
