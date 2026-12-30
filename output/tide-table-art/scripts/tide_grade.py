@@ -2,7 +2,7 @@
 
 The painter's tone ramp adds its own ochre, so the way to a less golden picture is a source with a little less orange and
 a little more blue. Run from the project root (the frames in <in dir> are left as they are):
-  python -I output/tide-table-art/scripts/tide_grade.py <in dir> <out dir> [<strength, default 1>]
+  python -I output/tide-table-art/scripts/tide_grade.py <in dir> <out dir> [<strength, default 0.5>]
 """
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +21,7 @@ def grade(a, k):
     return np.clip(L + c + k * COOL * np.clip(L / .10, 0, 1), 0, 1)     # near-black stays neutral
 
 if __name__ == '__main__':
-    src, out, k = Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
+    src, out, k = Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else .5
     t = np.full((1, 1, 3), .5, np.float32); assert abs(float((grade(t, k) @ LUMA)[0, 0]) - .5) < 1e-4, 'the grade shifts brightness'
     out.mkdir(parents=True, exist_ok=True)
     def one(p): Image.fromarray((grade(np.asarray(Image.open(p).convert('RGB'), np.float32) / 255, k) * 255 + .5).astype(np.uint8)).save(out / p.name)
