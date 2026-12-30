@@ -5,7 +5,8 @@ oneLine: Likely price ranges for 13 stocks, from 4.2 million data points and tes
 role: "Solo project, built with AI coding tools: data pipeline, job queue, database, forecasting model, backtest and dashboard."
 stack: [Python, PostgreSQL, pandas, NumPy, Streamlit, Docker]
 year: 2026
-order: 4
+order: 1
+featured: true
 series: prediction
 demo:
   url: https://arinb44.github.io/tide-table/

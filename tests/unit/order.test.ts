@@ -4,19 +4,20 @@ import { sortProjects, neighbours } from '../../src/lib/order.ts';
 
 const entry = (id: string, order: number, featured = false) => ({ id, data: { order, featured } });
 
-// The site's order (output/project-lineup), deliberately shuffled.
+// The site's order deliberately shuffled.
 const projects = [
-  entry('falling-constellations', 5),
-  entry('nfl-predictor', 1, true),
-  entry('nightfall', 4),
-  entry('nba-predictor', 3),
-  entry('mlb-predictor', 2),
+  entry('falling-constellations', 6),
+  entry('nfl-predictor', 2),
+  entry('nightfall', 5),
+  entry('stock-pipeline', 1, true),
+  entry('nba-predictor', 4),
+  entry('mlb-predictor', 3),
 ];
 
 test('sorts by order', () => {
   assert.deepEqual(
     sortProjects(projects).map((e) => e.id),
-    ['nfl-predictor', 'mlb-predictor', 'nba-predictor', 'nightfall', 'falling-constellations'],
+    ['stock-pipeline', 'nfl-predictor', 'mlb-predictor', 'nba-predictor', 'nightfall', 'falling-constellations'],
   );
 });
 
@@ -28,8 +29,8 @@ test('NBA sits between MLB and Nightfall', () => {
 
 test('wraps at both ends', () => {
   const sorted = sortProjects(projects);
-  assert.equal(neighbours(sorted, 'falling-constellations').next.id, 'nfl-predictor');
-  assert.equal(neighbours(sorted, 'nfl-predictor').prev.id, 'falling-constellations');
+  assert.equal(neighbours(sorted, 'falling-constellations').next.id, 'stock-pipeline');
+  assert.equal(neighbours(sorted, 'stock-pipeline').prev.id, 'falling-constellations');
 });
 
 test('rejects no featured project or two of them', () => {

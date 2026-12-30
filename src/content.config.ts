@@ -25,6 +25,7 @@ const projects = defineCollection({
       year: z.number().int(),
       order: z.number().int(),
       featured: z.boolean().default(false),
+      home: z.boolean().default(true), // false keeps a project off the home page only
       series: z.literal('prediction').optional(),
       demo: z.object({
         url: z.url().optional(),
