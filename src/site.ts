@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Arin Barman',
-  tagline: 'Computer science student at the University of Michigan, building sports prediction models, games and generative art.',
+  tagline: 'Computer science student at the University of Michigan, building prediction models, data pipelines and games.',
   email: 'barmanar@umich.edu',
   github: 'https://github.com/arinb44',
   cv: '/cv.pdf',
