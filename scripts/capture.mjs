@@ -110,19 +110,23 @@ const SHOTS = {
   // scripts/diagrams/nightfall.html and nightfall-wendigo.html, from the Nightfall repo's GDScript files.
   'nightfall-architecture': { src: 'nightfall.html', out: 'src/assets/projects/nightfall/underpainting.png', size: [1200, 800], wait: 500 },
   'nightfall-wendigo': { src: 'nightfall-wendigo.html', out: 'src/assets/projects/nightfall/underdrawing-1.png', size: [1200, 800], wait: 500 },
-  // The public demo is only a snapshot, so these come from the full dashboard. Start it in its own repo first: uv run streamlit run src/pipeline/dashboard/app.py --server.port 8502
-  'stock-hero': {
-    src: 'http://localhost:8502/', out: 'src/assets/projects/stock-pipeline/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=The untouched period', wait: 3000,
+  // The public page, https://tidetable.arinbarman.com/. Its bot check stops automated browsers, so serve the tide-table repo's demo/ folder first:
+  //   python -m http.server 4418 --bind 127.0.0.1 --directory <tide-table>/demo
+  'stock-hero': { src: 'http://127.0.0.1:4418/', out: 'src/assets/projects/stock-pipeline/varnish.jpg', size: [1280, 800], scale: 1.25, ready: 'text=Black Sea war', wait: 4000 },
+  // The same page: how often the ranges held in 2026, the year kept aside.
+  'stock-ranges': {
+    src: 'http://127.0.0.1:4418/', out: 'src/assets/projects/stock-pipeline/paint-1.png', size: [1280, 900], scale: 2, ready: '#test-title', wait: 3000,
     prep: async (page) => {
-      await belowHeader(page, page.getByText('Likely range by trading days ahead'));
+      await page.locator('input[name="period"][value="after"]').check();
+      const title = page.locator('#test-title');
+      await title.evaluate((h) => window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 120));
+      await page.waitForTimeout(2000);
+      const a = await title.boundingBox();
+      return { x: 0, y: a.y - 48, width: 1280, height: 560 };
     },
   },
-  // The same page: the 20-day ranges given in the past for its first choice, Amazon.
-  'stock-ranges': {
-    src: 'http://localhost:8502/', out: 'src/assets/projects/stock-pipeline/paint-1.png', size: [1280, 900], scale: 2, ready: 'text=The untouched period', wait: 3000,
-    prep: async (page) => stockChart(page, 'ranges given in the past'),
-  },
-  // The Lead-lag tests page: Wikipedia page views against the next 5 trading days.
+  // The Lead-lag tests page of the full dashboard. Start it in its own repo first: uv run streamlit run src/pipeline/dashboard/app.py --server.port 8502
+  // Wikipedia page views against the next 5 trading days.
   'stock-tests': {
     src: 'http://localhost:8502/tests', out: 'src/assets/projects/stock-pipeline/underdrawing-1.png', size: [1280, 900], scale: 2, ready: 'text=The samples behind one test', wait: 3000,
     prep: async (page) => {

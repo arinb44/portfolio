@@ -9,7 +9,7 @@ order: 1
 featured: true
 series: prediction
 demo:
-  url: https://arinb44.github.io/tide-table/
+  url: https://tidetable.arinbarman.com/
   kind: live
 repo: https://github.com/arinb44/tide-table
 metric:
@@ -24,17 +24,17 @@ layers:
   - name: varnish
     status: finished
     text: >-
-      The dashboard opens on a price matrix: 13 stocks grouped into 4 industries, and where each could stand 5, 20 and 60
-      trading days ahead. A stronger blue means a wider range, so less is known. Clicking a cell shows the last year's
-      price, the ranges ahead and how such ranges did in the past. Other pages map cargo at 45 ports and 28 straits, and
-      test whether ships, page views or online sales move before share prices do. The demo is a frozen snapshot of the ranges,
-      their record and the map; the full dashboard runs on my computer.
+      The site opens on a night map of the world's cargo: 45 ports and 28 straits, the likely sea routes of one commodity at a
+      time, and the conflicts those routes pass. Below it are the ranges: 13 stocks in 4 industries, and how far each could
+      move in 5, 20 and 60 trading days. A wider bar of light means less is known. Choosing a range shows how such ranges did
+      in the past. The full dashboard, which also tests whether ships, page views or online sales move before share prices
+      do, runs on my computer.
     images:
       - src: ../../assets/projects/stock-pipeline/varnish.jpg
         alt: >-
-          Tide Table's price matrix: stocks grouped by industry, each with its last price and a likely range 5, 20 and
-          60 trading days ahead, shaded in stronger blue as the ranges get wider.
-        caption: The price matrix, with prices up to 28 December 2026.
+          Tide Table's opening page: the heading "How far prices could move, not which way" above a dark world map, with
+          crude oil routes drawn as lines of light between ports and red rings around straits near conflicts.
+        caption: The opening map, showing crude oil routes, with data up to 28 December 2026.
   - name: paint
     status: finished
     text: >-
@@ -45,9 +45,9 @@ layers:
     images:
       - src: ../../assets/projects/stock-pipeline/paint-1.png
         alt: >-
-          Chart for Amazon from 2021 to 2025: a blue band shows the 20-day range given on each day, and an orange line the
-          return that followed. The line stays inside the band most of the time and breaks out in sharp moves.
-        caption: Amazon's 20-day ranges as they would have been given on each past day, and what then happened.
+          Chart of how often each name's price landed inside its range in 2026, one light per name, in rows for 5, 20 and 60
+          days. Most lights sit near the 80% goal line; at 60 days they spread out, and Whirlpool is lowest at 43%.
+        caption: How often the ranges held in 2026, the year kept aside.
   - name: underpainting
     status: finished
     text: >-
