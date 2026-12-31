@@ -182,9 +182,9 @@ for (const path of PAGES) {
     const og = (p: string) => page.locator(`meta[property="og:${p}"]`).getAttribute('content');
     expect(await og('title')).toBe(await page.title());
     expect(await og('description')).toBeTruthy();
-    expect(await og('url')).toBe(`https://arin-barman.pages.dev${path}`);
+    expect(await og('url')).toBe(`https://arinbarman.com${path}`);
     const image = new URL((await og('image'))!);
-    expect(image.origin).toBe('https://arin-barman.pages.dev');
+    expect(image.origin).toBe('https://arinbarman.com');
     const res = await request.get(image.pathname);
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toBe('image/jpeg');
